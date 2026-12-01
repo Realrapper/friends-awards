@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Friends Awards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#090909;--ch:#151515;--gd:#D4AF37;--gr:#A0A0A0;--g:linear-gradient(135deg,#f6e27a,#D4AF37 45%,#8a6d17)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#2a210a,#090909 62%) fixed;color:#fff;font:16px/1.5 Inter,sans-serif;min-height:100vh}
+h1,h2,h3,.btn{font-family:Cinzel,serif}
+.gold{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.view{display:none;padding:70px 16px 60px;max-width:1100px;margin:auto}.view.on{display:block;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:9;background:#090909e6;backdrop-filter:blur(8px);padding:10px 16px;display:none;border-bottom:1px solid #d4af3730}
+.top.on{display:block}.top b{font-size:.85rem}.nav{display:flex;gap:6px;overflow-x:auto;margin-top:6px}.nav a{color:var(--gr);font-size:.75rem;white-space:nowrap;padding:3px 10px;border:1px solid #333;border-radius:20px;text-decoration:none}
+.track{height:4px;background:#222;border-radius:4px;margin-top:6px}.fill{height:4px;width:0;background:var(--g);border-radius:4px;transition:width .5s}
+.hero{text-align:center;padding-top:9vh;position:relative}
+.hero h1{font-size:clamp(2.6rem,10vw,6.4rem);letter-spacing:.05em;font-weight:800;line-height:1.05;animation:rise 1.4s both}
+@keyframes rise{from{opacity:0;letter-spacing:.5em;filter:blur(10px)}}
+.sub{letter-spacing:.45em;color:var(--gd);margin:16px 0 30px;font-size:.85rem}
+.btn{background:var(--g);color:#000;border:0;padding:15px 36px;border-radius:40px;font-weight:800;font-size:1rem;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 30px #d4af3755;transition:transform .2s}.btn:hover{transform:scale(1.05)}
+.btn.g{background:none;color:var(--gd);border:1px solid var(--gd);box-shadow:none}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.glass{background:#ffffff0d;backdrop-filter:blur(10px);border:1px solid #d4af3733;border-radius:16px}
+.cd{display:flex;gap:12px;justify-content:center;margin:0 0 30px}.cd div{padding:10px 14px;min-width:70px}.cd b{font-size:1.6rem;display:block}.cd span{color:var(--gr);font-size:.7rem}
+.intro{max-width:620px;margin:34px auto 0;color:var(--gr)}
+.sp{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gd);animation:tw 3s infinite;opacity:0}@keyframes tw{50%{opacity:.9;transform:scale(1.8)}}
+.sec{font-size:1.6rem;margin:46px 0 14px;letter-spacing:.08em}
+.sec.grand{font-size:2.4rem;text-align:center}.sec.hof{color:#ff7a3d}
+.cat{padding:18px;margin-bottom:16px}.cat h3{font-size:1.25rem;color:var(--gd)}.cat p{color:var(--gr);font-size:.9rem;margin:2px 0 12px}
+.cat.grand{border:1px solid var(--gd);box-shadow:0 0 40px #d4af3730;background:linear-gradient(160deg,#d4af3722,#ffffff08)}.cat.grand h3{font-size:1.7rem}
+.cat.hof{border:2px dashed #ff7a3d;transform:rotate(-.4deg)}.cat.hof h3{color:#ff7a3d}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.opts.im,.opts.moment,.opts.picture{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.opt{background:var(--ch);color:#fff;border:1px solid #333;border-radius:12px;padding:14px 8px;cursor:pointer;font:600 1rem Inter;transition:.2s}
+.opt:hover{border-color:var(--gd);transform:translateY(-3px)}.opt.sel{background:var(--g);color:#000;border-color:var(--gd);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.opt.im{padding:0;overflow:hidden;text-align:left;position:relative}.opt img,.mom img,.opt video,.mom video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}.opt:hover img,.mom:hover img{transform:scale(1.07)}
+.opt.im span{display:block;padding:10px 12px}.opt.im.sel::after{content:"✓ YOUR PICK";position:absolute;top:8px;right:8px;background:#000;color:var(--gd);padding:3px 10px;border-radius:20px;font-size:.75rem}
+.mom{overflow:hidden;border-radius:16px}.mom div{padding:12px 16px}.mom h3{color:var(--gd)}.mom p{color:var(--gr);font-size:.9rem}.mom>div.i{padding:0;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.card{max-width:560px;margin:8vh auto;padding:30px;text-align:center}.card h2{font-size:2rem}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:20px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a2a2a}.row i{color:var(--gd);font-style:normal}
+.bar{position:sticky;bottom:0;padding:14px;text-align:center;background:linear-gradient(transparent,#090909 40%)}
+.win{padding:22px;margin:16px 0;text-align:center}.win h3{color:var(--gd)}.win .w{font-size:2rem;margin:8px 0}.hid{filter:blur(14px);opacity:.3}.rev{animation:rev 1s both}@keyframes rev{from{transform:scale(.6);opacity:0}}
+.ru{color:var(--gr);font-size:.9rem}
+input,textarea{background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;width:100%;margin:3px 0;font:inherit}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--gd);padding:12px 20px;border-radius:30px;z-index:99;display:none}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:98}
+footer{text-align:center;color:#555;margin-top:40px}footer a{color:#666;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top" id="top"><b class="gold">THE FRIENDS AWARDS</b> <span id="pt" style="float:right;color:var(--gr);font-size:.8rem"></span><div class="track"><div class="fill" id="fill"></div></div><div class="nav" id="nav"></div></div>
+<main>
+<section class="view on" id="v-home"><div class="hero" id="hero"><h1 class="gold">THE FRIENDS<br>AWARDS</h1><div class="sub">THE ALL-TIME EDITION</div>
+<div class="cd" id="cd"></div><button class="btn" onclick="go('reg')">CAST YOUR VOTE</button>
+<p class="intro">Twenty-seven awards. Seven friends. One night of settling every argument. Vote once, vote honestly, and see who takes home the gold.</p></div>
+<h2 class="sec gold" style="text-align:center">Legendary Group Moments</h2><div class="grid" id="moms"></div>
+<footer><a onclick="go('adm')">Admin</a></footer></section>
+<section class="view" id="v-reg"><div class="card glass"><h2 class="gold">Welcome to The Friends Awards</h2><p style="color:var(--gr)">Before we begin, tell us who's voting.</p><div class="names" id="names"></div><p id="regmsg" style="color:#ff7a3d"></p><button class="btn g" onclick="go('home')">BACK</button></div></section>
+<section class="view" id="v-vote"><div id="cats"></div><div class="bar"><button class="btn" onclick="review()">REVIEW BALLOT</button></div></section>
+<section class="view" id="v-rev"><h2 class="gold" style="font-size:2.2rem">Review your ballot</h2><div id="revl" style="margin:16px 0"></div><button class="btn g" onclick="go('vote')">KEEP EDITING</button> <button class="btn" id="sub" onclick="submit()">SUBMIT MY BALLOT</button></section>
+<section class="view" id="v-done"><div class="card glass"><h2 class="gold">YOUR VOTE HAS BEEN COUNTED!</h2><p style="margin:14px 0;color:var(--gr)">Your ballot is locked in. Each friend gets one ballot, so you can't submit another. Watch for the ceremony.</p><button class="btn g" onclick="go('home')">HOME</button></div></section>
+<section class="view" id="v-res"><h2 class="gold" style="font-size:2.2rem;text-align:center">The Ceremony</h2><div id="resl"></div><p style="text-align:center"><button class="btn g" onclick="go('home')">HOME</button></p></section>
+<section class="view" id="v-adm"><h2 class="gold">Admin</h2><div id="adm"><div class="glass" style="padding:20px;max-width:420px"><input id="pw" type="password" placeholder="Admin password"><br><button class="btn" style="margin-top:10px" onclick="admin()">SIGN IN</button> <button class="btn g" onclick="go('home')">HOME</button></div></div></section>
+</main><div class="toast" id="toast"></div><canvas id="cv"></canvas>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),API=window.FRIENDS_CONFIG.API_URL;
+let S,me=null,ballot={},pw='';
+const get=p=>fetch(API+'?'+new URLSearchParams(p)).then(r=>r.json());
+const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json());
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)};
+const ph=t=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g"><stop offset="0" stop-color="#2a210a"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><text x="400" y="290" fill="#D4AF37" font-size="34" font-family="serif" text-anchor="middle">${String(t).replace(/[<&]/g,'')}</text><text x="400" y="340" fill="#A0A0A0" font-size="20" text-anchor="middle">PLACEHOLDER</text></svg>`);
+const isVid=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u||'');
+const im=(x,ctl)=>isVid(x.img)?`<video src="${esc(x.img)}#t=0.1" muted loop playsinline preload="metadata" ${ctl?'controls':'onmouseenter="this.play()" onmouseleave="this.pause()"'}></video>`:`<img loading="lazy" src="${x.img||ph(x.title)}" onerror="this.src='${ph(x.title).replace(/'/g,'')}'" alt="${esc(x.title)}">`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#top').classList.toggle('on',v==='vote');scrollTo(0,0)}
+const label=(c,v)=>c[4]==='duo'?v.join(' & '):c[4]==='p'?v:(S.media[c[4]==='moment'?'moments':'pictures'].find(x=>x.id===v)||{title:v}).title;
+async function init(){
+  if(!API||API.startsWith('PASTE')){$('#hero').insertAdjacentHTML('beforeend','<p class="intro" style="color:#ff7a3d">Backend not connected yet. Set API_URL in config.js.</p>');return}
+  for(let i=0;i<14;i++)$('#hero').insertAdjacentHTML('beforeend',`<i class="sp" style="left:${Math.random()*100}%;top:${Math.random()*90}%;animation-delay:${Math.random()*3}s"></i>`);
+  try{const r=await get({action:'config'});if(!r.ok)throw 0;S=r}catch(e){toast('Could not reach the backend. Check config.js.');return}
+  $('#moms').innerHTML=S.media.moments.map(m=>`<div class="mom glass"><div class="i">${im(m,1)}</div><div><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p></div></div>`).join('');
+  $('#names').innerHTML=S.voters.map(n=>`<button class="opt" onclick="pickMe('${n}')">${n}</button>`).join('');
+  tick();setInterval(tick,1000);
+  if(S.settings.resultsVisible)$('#hero').insertAdjacentHTML('beforeend','<p style="margin-top:16px"><button class="btn g" onclick="results()">SEE THE RESULTS</button></p>');
+}
+function tick(){const t=new Date(S.settings.eventDate)-new Date();if(isNaN(t)||t<0){$('#cd').innerHTML='';return}
+  const u=[['DAYS',864e5],['HRS',36e5],['MIN',6e4],['SEC',1e3]];$('#cd').innerHTML=u.map(([l,m])=>`<div class="glass"><b>${Math.floor(t/m)%(l==='DAYS'?1e5:l==='HRS'?24:60)}</b><span>${l}</span></div>`).join('')}
+async function pickMe(n){
+  $('#regmsg').textContent='';
+  if(!S.settings.votingOpen){$('#regmsg').textContent='Voting is closed.';return}
+  const r=await get({action:'check',name:n});
+  if(r.voted){$('#regmsg').textContent=n+', you have already submitted your ballot. One ballot per person.';return}
+  me=n;ballot={};renderVote();go('vote');sync();
+}
+function renderVote(){
+  const secs=[...new Set(S.cats.map(c=>c[1]))];
+  $('#nav').innerHTML=secs.map((s,i)=>`<a href="#s${i}">${s}</a>`).join('');
+  $('#cats').innerHTML=secs.map((s,i)=>`<h2 class="sec ${i===0?'grand gold':s==='HALL OF FAME'?'hof':'gold'}" id="s${i}">${s}</h2>`+S.cats.filter(c=>c[1]===s).map(c=>{
+    const cls=i===0?'grand':s==='HALL OF FAME'?'hof':'';
+    const o=c[4]==='p'||c[4]==='duo'?S.voters.map(n=>`<button class="opt" data-c="${c[0]}" data-v="${n}">${n}</button>`).join(''):S.media[c[4]==='moment'?'moments':'pictures'].map(x=>`<button class="opt im" data-c="${c[0]}" data-v="${esc(x.id)}">${im(x)}<span>${esc(x.title)}</span></button>`).join('');
+    return `<article class="cat glass ${cls}" id="c-${c[0]}"><h3>${c[2]}</h3><p>${c[3]}</p><div class="opts ${c[4]==='p'||c[4]==='duo'?'':'im'}">${o}</div></article>`}).join('')).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#cats .opt');if(!b)return;
+  const c=S.cats.find(x=>x[0]===b.dataset.c),v=b.dataset.v;
+  if(c[4]==='duo'){let a=ballot[c[0]]||[];a=a.includes(v)?a.filter(x=>x!==v):[...a,v].slice(-2);a.length?ballot[c[0]]=a:delete ballot[c[0]]}
+  else if(ballot[c[0]]===v)delete ballot[c[0]];else ballot[c[0]]=v;sync()});
+const done=c=>c[4]==='duo'?(ballot[c[0]]||[]).length===2:!!ballot[c[0]];
+function sync(){document.querySelectorAll('#cats .opt').forEach(b=>{const v=ballot[b.dataset.c];b.classList.toggle('sel',Array.isArray(v)?v.includes(b.dataset.v):v===b.dataset.v)});
+  const n=S.cats.filter(done).length;$('#fill').style.width=n/S.cats.length*100+'%';$('#pt').textContent=`${me} · ${n}/${S.cats.length} done`}
+function review(){$('#revl').innerHTML=S.cats.map(c=>`<div class="row"><span>${c[2]}</span><span>${done(c)?'<i>'+esc(label(c,ballot[c[0]]))+'</i>':'<span style="color:var(--gr)">Skipped</span>'}</span><a style="color:var(--gd);cursor:pointer" onclick="go('vote');setTimeout(()=>document.getElementById('c-${c[0]}').scrollIntoView(),50)">Edit</a></div>`).join('');go('rev')}
+async function submit(){
+  const b=S.cats.filter(done).map(c=>({cat:c[0],val:ballot[c[0]]}));
+  if(!b.length){toast('Pick at least one nominee first.');return}
+  $('#sub').disabled=true;const r=await post({action:'submit',name:me,ballot:b});$('#sub').disabled=false;
+  if(r.ok){go('done');confetti()}else toast(r.error==='already'?'This name has already submitted a ballot.':r.error)}
+async function results(){
+  const r=await get({action:'results'});if(!r.ok){toast(r.error);return}render(r.results,r.ceremony,'#resl');go('res')}
+function render(res,cer,el){$(el).innerHTML=S.cats.filter(c=>res[c[2]]).map(c=>{const a=res[c[2]],w=a[0],ties=a.filter(x=>x.rank===1);
+  return `<div class="win glass"><h3>${c[2]}</h3><div class="w gold ${cer?'hid':''}" id="w-${c[0]}">${ties.map(x=>esc(x.label)).join(' & ')} <small>${w.votes} votes (${w.pct}%)</small></div>${cer?`<button class="btn g" onclick="rv('${c[0]}',this)">REVEAL WINNER</button>`:''}<div class="ru">${a.slice(ties.length).map(x=>`${x.rank}. ${esc(x.label)} · ${x.votes} (${x.pct}%)`).join('<br>')}</div></div>`}).join('')||'<p style="text-align:center;color:var(--gr)">No votes yet.</p>'}
+function rv(id,b){const e=$('#w-'+id);e.classList.remove('hid');e.classList.add('rev');b.remove();confetti()}
+function confetti(){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const p=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20,v:2+Math.random()*4,s:4+Math.random()*5,c:['#D4AF37','#f6e27a','#fff'][Math.random()*3|0]}));let t=0;
+  (function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.x+=Math.sin(q.y/30);x.fillStyle=q.c;x.fillRect(q.x,q.y,q.s,q.s)});if(++t<170)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+// ---- Admin ----
+let A;
+async function admin(){const p=$('#pw')?.value||pw;const r=await post({action:'adminStats',password:p});if(!r.ok){toast(r.error);return}pw=p;adm(r)}
+async function act(b){const r=await post({...b,password:pw});if(!r.ok){toast(r.error);return}toast('Saved');adm(r)}
+function adm(r){A=r;S=S||{};S.cats=S.cats||[];const s=r.settings,tg=(k,l)=>`<button class="btn ${s[k]?'':'g'}" onclick="act({action:'adminSet',key:'${k}',value:${!s[k]}})">${l}: ${s[k]?'ON':'OFF'}</button> `;
+  const item=(x,pic)=>`<div class="glass" style="padding:12px;margin:8px 0"><input id="t-${x.id}" value="${esc(x.title)}" placeholder="Title / caption"><input id="d-${x.id}" value="${esc(x.desc)}" placeholder="Description"><input id="i-${x.id}" value="${esc(x.img)}" placeholder="Photo or video path (e.g. images/pic1.jpg or images/clip1.mp4). Blank = placeholder"><button class="btn g" style="padding:8px 20px" onclick="saveM('${x.id}')">SAVE</button> ${pic?`<button class="btn g" style="padding:8px 20px" onclick="act({action:'adminDelete',id:'${x.id}'})">REMOVE</button>`:''}</div>`;
+  $('#adm').innerHTML=`<p><b>${r.voted.length}/${r.voters.length}</b> ballots in. ${r.voters.map(n=>`${r.voted.includes(n)?'✅':'⬜'} ${n}`).join(' · ')}</p><p>${r.voted.length===r.voters.length?'Everyone has voted.':'Waiting on: '+r.voters.filter(n=>!r.voted.includes(n)).join(', ')}</p><p style="margin:14px 0">${tg('votingOpen','Voting open')}${tg('resultsVisible','Results visible')}${tg('ceremonyMode','Ceremony mode')}<a class="btn g" style="text-decoration:none;display:inline-block;padding:12px 24px" target="_blank" rel="noopener" href="${r.url}">OPEN SPREADSHEET</a></p>
+  <h2 class="sec gold">Results (admin preview)</h2><div id="ares"></div><h2 class="sec gold">Legendary moments</h2>${r.media.moments.map(x=>item(x,0)).join('')}<h2 class="sec gold">Best Picture nominees</h2>${r.media.pictures.map(x=>item(x,1)).join('')}<button class="btn" onclick="act({action:'adminMedia',item:{id:'p'+Date.now().toString(36),title:'New picture'}})">ADD PICTURE</button>
+  <h2 class="sec" style="color:#ff5a5a">Danger zone</h2><input id="rst" placeholder="Type RESET to wipe all votes"><button class="btn g" onclick="act({action:'adminReset',confirm:$('#rst').value})">RESET VOTING ROUND</button>`;
+  const fn=async()=>{if(!S.cats.length){const c=await get({action:'config'});if(c.ok)S=c}render(r.results,false,'#ares')};fn()}
+function saveM(id){act({action:'adminMedia',item:{id,title:$('#t-'+id).value,desc:$('#d-'+id).value,img:$('#i-'+id).value}})}
+init();
+</script></body></html>
