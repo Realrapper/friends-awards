@@ -31,6 +31,7 @@ h1,h2,h3,.btn{font-family:Cinzel,serif}
 .opt{background:var(--ch);color:#fff;border:1px solid #333;border-radius:12px;padding:14px 8px;cursor:pointer;font:600 1rem Inter;transition:.2s}
 .opt:hover{border-color:var(--gd);transform:translateY(-3px)}.opt.sel{background:var(--g);color:#000;border-color:var(--gd);animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.07)}}
+.opt.pp{display:flex;flex-direction:column;align-items:center;gap:8px}.opt img.av,.av{width:84px;height:84px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--gd);display:flex;align-items:center;justify-content:center;font:800 2rem Cinzel;color:var(--gd);background:#222}.opt.sel .av{border-color:#000}
 .opt.im{padding:0;overflow:hidden;text-align:left;position:relative}.opt img,.mom img,.opt video,.mom video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}.opt:hover img,.mom:hover img{transform:scale(1.07)}
 .opt.im span{display:block;padding:10px 12px}.opt.im.sel::after{content:"✓ YOUR PICK";position:absolute;top:8px;right:8px;background:#000;color:var(--gd);padding:3px 10px;border-radius:20px;font-size:.75rem}
 .mom{overflow:hidden;border-radius:16px}.mom div{padding:12px 16px}.mom h3{color:var(--gd)}.mom p{color:var(--gr);font-size:.9rem}.mom>div.i{padding:0;overflow:hidden}
@@ -71,6 +72,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';setT
 const ph=t=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g"><stop offset="0" stop-color="#2a210a"/><stop offset="1" stop-color="#090909"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><text x="400" y="290" fill="#D4AF37" font-size="34" font-family="serif" text-anchor="middle">${String(t).replace(/[<&]/g,'')}</text><text x="400" y="340" fill="#A0A0A0" font-size="20" text-anchor="middle">PLACEHOLDER</text></svg>`);
 const isVid=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u||'');
 const im=(x,ctl)=>isVid(x.img)?`<video src="${esc(x.img)}#t=0.1" muted loop playsinline preload="metadata" ${ctl?'controls':'onmouseenter="this.play()" onmouseleave="this.pause()"'}></video>`:`<img loading="lazy" src="${x.img||ph(x.title)}" onerror="this.src='${ph(x.title).replace(/'/g,'')}'" alt="${esc(x.title)}">`;
+const av=n=>{const u=(S.media.people||{})[n];return u?`<img class="av" loading="lazy" src="${esc(u)}" alt="${n}" onerror="this.outerHTML='<b class=av>${n[0]}</b>'">`:`<b class="av">${n[0]}</b>`};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#top').classList.toggle('on',v==='vote');scrollTo(0,0)}
 const label=(c,v)=>c[4]==='duo'?v.join(' & '):c[4]==='p'?v:(S.media[c[4]==='moment'?'moments':'pictures'].find(x=>x.id===v)||{title:v}).title;
@@ -79,7 +81,7 @@ async function init(){
   for(let i=0;i<14;i++)$('#hero').insertAdjacentHTML('beforeend',`<i class="sp" style="left:${Math.random()*100}%;top:${Math.random()*90}%;animation-delay:${Math.random()*3}s"></i>`);
   try{const r=await get({action:'config'});if(!r.ok)throw 0;S=r}catch(e){toast('Could not reach the backend. Check config.js.');return}
   $('#moms').innerHTML=S.media.moments.map(m=>`<div class="mom glass"><div class="i">${im(m,1)}</div><div><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p></div></div>`).join('');
-  $('#names').innerHTML=S.voters.map(n=>`<button class="opt" onclick="pickMe('${n}')">${n}</button>`).join('');
+  $('#names').innerHTML=S.voters.map(n=>`<button class="opt pp" onclick="pickMe('${n}')">${av(n)}<span>${n}</span></button>`).join('');
   tick();setInterval(tick,1000);
   if(S.settings.resultsVisible)$('#hero').insertAdjacentHTML('beforeend','<p style="margin-top:16px"><button class="btn g" onclick="results()">SEE THE RESULTS</button></p>');
 }
@@ -97,7 +99,7 @@ function renderVote(){
   $('#nav').innerHTML=secs.map((s,i)=>`<a href="#s${i}">${s}</a>`).join('');
   $('#cats').innerHTML=secs.map((s,i)=>`<h2 class="sec ${i===0?'grand gold':s==='HALL OF FAME'?'hof':'gold'}" id="s${i}">${s}</h2>`+S.cats.filter(c=>c[1]===s).map(c=>{
     const cls=i===0?'grand':s==='HALL OF FAME'?'hof':'';
-    const o=c[4]==='p'||c[4]==='duo'?S.voters.map(n=>`<button class="opt" data-c="${c[0]}" data-v="${n}">${n}</button>`).join(''):S.media[c[4]==='moment'?'moments':'pictures'].map(x=>`<button class="opt im" data-c="${c[0]}" data-v="${esc(x.id)}">${im(x)}<span>${esc(x.title)}</span></button>`).join('');
+    const o=c[4]==='p'||c[4]==='duo'?S.voters.map(n=>`<button class="opt pp" data-c="${c[0]}" data-v="${n}">${av(n)}<span>${n}</span></button>`).join(''):S.media[c[4]==='moment'?'moments':'pictures'].map(x=>`<button class="opt im" data-c="${c[0]}" data-v="${esc(x.id)}">${im(x)}<span>${esc(x.title)}</span></button>`).join('');
     return `<article class="cat glass ${cls}" id="c-${c[0]}"><h3>${c[2]}</h3><p>${c[3]}</p><div class="opts ${c[4]==='p'||c[4]==='duo'?'':'im'}">${o}</div></article>`}).join('')).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#cats .opt');if(!b)return;
@@ -127,9 +129,10 @@ async function act(b){const r=await post({...b,password:pw});if(!r.ok){toast(r.e
 function adm(r){A=r;S=S||{};S.cats=S.cats||[];const s=r.settings,tg=(k,l)=>`<button class="btn ${s[k]?'':'g'}" onclick="act({action:'adminSet',key:'${k}',value:${!s[k]}})">${l}: ${s[k]?'ON':'OFF'}</button> `;
   const item=(x,pic)=>`<div class="glass" style="padding:12px;margin:8px 0"><input id="t-${x.id}" value="${esc(x.title)}" placeholder="Title / caption"><input id="d-${x.id}" value="${esc(x.desc)}" placeholder="Description"><input id="i-${x.id}" value="${esc(x.img)}" placeholder="Photo or video path (e.g. images/pic1.jpg or images/clip1.mp4). Blank = placeholder"><button class="btn g" style="padding:8px 20px" onclick="saveM('${x.id}')">SAVE</button> ${pic?`<button class="btn g" style="padding:8px 20px" onclick="act({action:'adminDelete',id:'${x.id}'})">REMOVE</button>`:''}</div>`;
   $('#adm').innerHTML=`<p><b>${r.voted.length}/${r.voters.length}</b> ballots in. ${r.voters.map(n=>`${r.voted.includes(n)?'✅':'⬜'} ${n}`).join(' · ')}</p><p>${r.voted.length===r.voters.length?'Everyone has voted.':'Waiting on: '+r.voters.filter(n=>!r.voted.includes(n)).join(', ')}</p><p style="margin:14px 0">${tg('votingOpen','Voting open')}${tg('resultsVisible','Results visible')}${tg('ceremonyMode','Ceremony mode')}<a class="btn g" style="text-decoration:none;display:inline-block;padding:12px 24px" target="_blank" rel="noopener" href="${r.url}">OPEN SPREADSHEET</a></p>
-  <h2 class="sec gold">Results (admin preview)</h2><div id="ares"></div><h2 class="sec gold">Legendary moments</h2>${r.media.moments.map(x=>item(x,0)).join('')}<h2 class="sec gold">Best Picture nominees</h2>${r.media.pictures.map(x=>item(x,1)).join('')}<button class="btn" onclick="act({action:'adminMedia',item:{id:'p'+Date.now().toString(36),title:'New picture'}})">ADD PICTURE</button>
+  <h2 class="sec gold">Results (admin preview)</h2><div id="ares"></div><h2 class="sec gold">People photos</h2>${r.voters.map(n=>`<div class="glass" style="padding:12px;margin:8px 0"><b>${n}</b><input id="i-${n}" value="${esc((r.media.people||{})[n]||'')}" placeholder="Photo path (e.g. images/siya.jpg). Blank = initial letter"><button class="btn g" style="padding:8px 20px" onclick="savePerson('${n}')">SAVE</button></div>`).join('')}<h2 class="sec gold">Legendary moments</h2>${r.media.moments.map(x=>item(x,0)).join('')}<h2 class="sec gold">Best Picture nominees</h2>${r.media.pictures.map(x=>item(x,1)).join('')}<button class="btn" onclick="act({action:'adminMedia',item:{id:'p'+Date.now().toString(36),title:'New picture'}})">ADD PICTURE</button>
   <h2 class="sec" style="color:#ff5a5a">Danger zone</h2><input id="rst" placeholder="Type RESET to wipe all votes"><button class="btn g" onclick="act({action:'adminReset',confirm:$('#rst').value})">RESET VOTING ROUND</button>`;
   const fn=async()=>{if(!S.cats.length){const c=await get({action:'config'});if(c.ok)S=c}render(r.results,false,'#ares')};fn()}
+function savePerson(n){act({action:'adminMedia',item:{type:'person',id:n,title:n,img:$('#i-'+n).value}})}
 function saveM(id){act({action:'adminMedia',item:{id,title:$('#t-'+id).value,desc:$('#d-'+id).value,img:$('#i-'+id).value}})}
 init();
 </script></body></html>
